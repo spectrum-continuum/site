@@ -153,7 +153,7 @@ article.news h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.02em
 .news table { border-collapse: collapse; max-width: 56rem; text-align: left; font-size: 1rem; }
 .news th, .news td { border-top: 1px solid #fff3; padding: .6rem 1.25rem .6rem 0; vertical-align: top; text-align: left; font-weight: 300; }
 .news td { font-weight: 400; }
-.text.news { max-width: calc(44rem + 2 * var(--edge)); margin-inline: auto; }
+.text.news { max-width: calc(52rem + 2 * var(--edge)); margin-inline: auto; }
 .news figure { margin: 0; display: grid; gap: .75rem; }
 .news figure > svg { width: 100%; max-height: 16rem; justify-self: center; }
 .news figcaption { font-size: .9375rem; color: #999; }
