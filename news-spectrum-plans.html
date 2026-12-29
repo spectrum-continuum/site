@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What comes next for Spectrum | Continuum Technologies</title>
+<meta name="description" content="Our plans for Spectrum M1.1, M1.5 and L1.5, three small local AI models we have not released yet.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Ubuntu:wght@300;400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="brand" href="index.html">Continuum Technologies</a>
+    <nav aria-label="Main"><a href="spectrum.html">Spectrum</a><a href="aerospace.html">Aerospace</a><a href="news.html" aria-current="true">News</a></nav>
+  </div>
+  <article class="text news" aria-labelledby="title">
+    <h1 id="title">What comes next for Spectrum</h1>
+    <p class="date"><time datetime="2026-12-29">December 29, 2026</time></p>
+    <p>We are planning three more Spectrum models: M1.1, M1.5 and L1.5. None of them is available yet, and these plans can change.</p>
+
+    <h2>M1.1</h2>
+    <p>M1.1 is <a href="news-spectrum-m1.html">M1</a> trained further, mainly on writing code and on not making things up. These are two of M1’s clearest weaknesses: it can write code that does not do what you asked, and it can invent an answer. M1.1 is in training as we write this, and we plan to release it only if it does better than M1.</p>
+
+    <h2>M1.5</h2>
+    <p>M1.5 is planned on a newer and slightly larger base, <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B-Base">Qwen3.5-0.8B-Base</a> by the Qwen team, with the same practice examples as M1.1. We have not trained it yet. It needs to do clearly better than M1.1 on questions neither has practised before we release it.</p>
+
+    <h2>L1.5</h2>
+    <p>L1.5 is planned as a larger model, built on <a href="https://huggingface.co/Qwen/Qwen3.5-2B-Base">Qwen3.5-2B-Base</a>, with about 2 billion parameters. We have not started training it.</p>
+    <p>We want it to check its own code. Before answering, it would write a small test with the result it expects, run the code and compare the two. You would be able to watch it work, and if it still failed after 6 tries, it would say so.</p>
+    <p>We plan two effort settings:</p>
+    <ul>
+      <li>Low: a quick answer, with room for 6,000 tokens of context.</li>
+      <li>High: it runs the test, reads any errors and tries again, with room for 14,000 tokens of context.</li>
+    </ul>
+    <p>A test like this catches many mistakes, not all of them. If the model misunderstands your question, its test can be wrong in the same way as its code.</p>
+    <p><a class="more" href="news.html">All news</a></p>
+  </article>
+</main>
+
+<footer>
+  <a class="brand" href="index.html">Continuum Technologies</a>
+  <ul>
+    <li><a href="spectrum.html">Spectrum M1</a></li>
+    <li><a href="aerospace.html">Continuum Aerospace</a></li>
+    <li><a href="https://sites.google.com/view/continuumaerospace/flights">Flights</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="https://www.youtube.com/@ContinuumAerospace">YouTube</a></li>
+  </ul>
+</footer>
+<script src="scroll.js"></script>
+</body>
+</html>
