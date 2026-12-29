@@ -38,21 +38,26 @@
       <li>Our own short examples, written with Claude</li>
     </ul>
 
-    <h2>M0.9 and M1 on our tests</h2>
+    <h2>P0.1, M0.9 and M1 on our tests</h2>
+    <p>P0.1 was our first prototype, with about 8 million parameters. We built it from scratch to read one letter at a time, and trained it on children’s stories (<a href="https://huggingface.co/datasets/roneneldan/TinyStories">TinyStories</a>, CDLA-Sharing-1.0) and simple questions and answers we wrote: colours, animal sounds, opposites, capitals, sums up to 10 + 10 and who made it. It was never meant for harder maths, code or checking claims, so most of these tests are far beyond it.</p>
     <figure class="chart">
       <h3>54 questions on homework, code and chat</h3>
+      <div class="bar" title="P0.1: 2 of 54"><span>P0.1</span><i><b style="width:3.7%;background:#d55181"></b></i><span>2 of 54</span></div>
       <div class="bar" title="M0.9: 16 of 54"><span>M0.9</span><i><b style="width:29.6%;background:#1c9cc2"></b></i><span>16 of 54</span></div>
       <div class="bar" title="M1: 48 of 54"><span>M1</span><i><b style="width:88.9%;background:#c98500"></b></i><span>48 of 54</span></div>
       <h3>14 held-back questions of the same sort</h3>
+      <div class="bar" title="P0.1: 0 of 14"><span>P0.1</span><i><b style="width:0.0%;background:#d55181"></b></i><span>0 of 14</span></div>
       <div class="bar" title="M0.9: 6 of 14"><span>M0.9</span><i><b style="width:42.9%;background:#1c9cc2"></b></i><span>6 of 14</span></div>
       <div class="bar" title="M1: 13 of 14"><span>M1</span><i><b style="width:92.9%;background:#c98500"></b></i><span>13 of 14</span></div>
       <h3>45 questions, mostly checking claims</h3>
+      <div class="bar" title="P0.1: 5 of 45"><span>P0.1</span><i><b style="width:11.1%;background:#d55181"></b></i><span>5 of 45</span></div>
       <div class="bar" title="M0.9: 39 of 45"><span>M0.9</span><i><b style="width:86.7%;background:#1c9cc2"></b></i><span>39 of 45</span></div>
       <div class="bar" title="M1: 41 of 45"><span>M1</span><i><b style="width:91.1%;background:#c98500"></b></i><span>41 of 45</span></div>
       <h3>14 held-back claim questions</h3>
+      <div class="bar" title="P0.1: 0 of 14"><span>P0.1</span><i><b style="width:0.0%;background:#d55181"></b></i><span>0 of 14</span></div>
       <div class="bar" title="M0.9: 12 of 14"><span>M0.9</span><i><b style="width:85.7%;background:#1c9cc2"></b></i><span>12 of 14</span></div>
       <div class="bar" title="M1: 13 of 14"><span>M1</span><i><b style="width:92.9%;background:#c98500"></b></i><span>13 of 14</span></div>
-      <figcaption>Small tests of our own, graded by hand, not a general benchmark. They flatter M1: the kinds of question it practised were chosen by someone who had seen the tests. The held-back questions were never trained on.</figcaption>
+      <figcaption>Small tests of our own, graded by hand, not a general benchmark. They flatter M1: the kinds of question it practised were chosen by someone who had seen the tests. The held-back questions were never trained on. P0.1 had never seen some symbols, such as $ and ( ), so those were left out of its questions.</figcaption>
     </figure>
 
     <h2>What it gets wrong</h2>
