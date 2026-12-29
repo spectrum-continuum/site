@@ -40,6 +40,15 @@
 
     <h2>P0.1, M0.9 and M1 on our tests</h2>
     <p>P0.1 was our first prototype, with about 8 million parameters. We built it from scratch to read one letter at a time, and trained it on children’s stories (<a href="https://huggingface.co/datasets/roneneldan/TinyStories">TinyStories</a>, CDLA-Sharing-1.0) and simple questions and answers we wrote: colours, animal sounds, opposites, capitals, sums up to 10 + 10 and who made it. It was never meant for harder maths, code or checking claims, so most of these tests are far beyond it.</p>
+    <p>For M0.9 we started from Qwen3-0.6B-Base, left the model itself as it was, and trained a small add-on to sit alongside it. A script of ours wrote 4,000 practice examples, built around checking claims, some true and some false, and left out the facts used in the test.</p>
+    <p>Before training, Qwen3 got at best 22 of the 45 claim questions right. The first round of training took that to 33. The second added tempting wrong capitals and more small sums, and stayed at 33. In the third we had the model state the fact before giving its verdict, added more wording and more kinds of claims, and reached 39.</p>
+    <p>For M1 we wanted homework, code and chat as well. We wrote new tests for those first and ran M0.9 on them, where it got 16 of 54. Then we chose public sets of examples, passing over ones whose licences were unclear or did not fit, and added our own, including M0.9’s claim checks. This time we trained the whole model, not an add-on.</p>
+    <p>They also differ in context length, which is how much text a model can take in at once. M0.9 and M1 count it in tokens, which are words or pieces of words.</p>
+    <ul>
+      <li>P0.1: 256 letters, shared between your question and its reply.</li>
+      <li>M0.9: the model it is built on allows 32,768 tokens, but we only practised it on short questions. Our web app gives it just your newest message.</li>
+      <li>M1: trained on up to 512 tokens, shared between earlier messages, your question and its reply. Our web app stays within that.</li>
+    </ul>
     <figure class="chart">
       <h3>54 questions on homework, code and chat</h3>
       <div class="bar" title="P0.1: 2 of 54"><span>P0.1</span><i><b style="width:3.7%;background:#d55181"></b></i><span>2 of 54</span></div>
