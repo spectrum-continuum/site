@@ -1,0 +1,163 @@
+:root {
+  --sky: #8d9cbe; /* background of the Aerospace launch artwork; must match alcyone.webp */
+  --violet: #6a2bff; --blue: #1c62ff; --cyan: #12c4e6; --green: #2fd362;
+  --yellow: #ffe04a; --orange: #ff8a1f; --red: #f5222d;
+  --spectrum: linear-gradient(90deg in oklch, var(--violet), var(--blue), var(--cyan), var(--green), var(--yellow), var(--orange), var(--red));
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --serif: "Libre Baskerville", Baskerville, Georgia, serif;
+  --sans: Ubuntu, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: #fff; font: 400 1.125rem/1.55 var(--sans); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.9vw, 4.75rem); line-height: 1.14; letter-spacing: -.03em; }
+h2 { font-size: clamp(2.5rem, 7.4vw, 7rem); line-height: 1.05; letter-spacing: -.045em; }
+h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
+.top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding: 1.5rem var(--edge); }
+.brand { font-weight: 300; font-size: 1.35rem; letter-spacing: -.01em; text-decoration: none; }
+.top nav { display: flex; gap: 1.75rem; font-size: 1rem; }
+.top nav a { text-decoration: none; padding-block: .5rem; }
+.top nav a:hover { text-decoration: underline; }
+.intro { position: relative; z-index: 2; padding: 0 var(--edge) clamp(2rem, 6vh, 4.5rem); display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(16rem, 1fr); gap: 1.5rem 4rem; align-items: end; }
+.intro p { max-width: 34ch; }
+.intro .note { grid-column: 1 / -1; max-width: none; font-size: .875rem; }
+
+/* The logo as a light source. Real diffraction spikes repeat the spectrum, violet nearest the star. */
+.star { --down: 40vh; --size: clamp(10rem, 25vw, 22rem); position: absolute; left: 68%; top: 37%; width: 0; height: 0; }
+.star svg { position: absolute; width: var(--size); height: var(--size); translate: -50% -50%; overflow: visible; }
+.arm { position: absolute; left: 0; top: 0; width: var(--reach); height: calc(var(--size) * .1); margin-top: calc(var(--size) * -.05); transform-origin: 0 50%; rotate: var(--turn); }
+.arm i { position: absolute; inset: 0; clip-path: polygon(0 0, 30% 34%, 100% 50%, 30% 66%, 0 100%);
+  background: linear-gradient(90deg, #fff 0 14%, var(--violet) 19%, var(--blue) 23%, var(--cyan) 26%, var(--green) 29%, var(--yellow) 32%, var(--orange) 35%, var(--red) 39%, #300 43%, var(--violet) 48%, var(--blue) 54%, var(--cyan) 60%, var(--green) 66%, var(--yellow) 72%, var(--orange) 79%, var(--red) 88%, #000);
+  animation: shine 1.8s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 0 50%; }
+.arm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff0 8%, var(--violet) 19%, var(--cyan) 27%, var(--yellow) 33%, var(--red) 40%, var(--violet) 50%, var(--cyan) 61%, var(--yellow) 73%, var(--red) 88%, #0000); filter: blur(22px); opacity: .7; }
+@keyframes shine { from { transform: scaleX(.08); } }
+
+/* Spectrum M1 */
+.m1 { background: #000; color: #fff; }
+.m1-stage { position: relative; overflow: clip; }
+/* Matte black circuit board. The lighter copy on top is a reflection, masked to a diagonal strip. */
+.board, .board::after { position: absolute; inset: 0; background: url(assets/board.svg) 70% 50% / cover; }
+.board::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#0000 55%, #000), linear-gradient(90deg, #000 12%, #000c 32%, #0000 52%); }
+.board::after { content: ""; filter: brightness(2.6); --strip: linear-gradient(115deg, #0000 38%, #000 50%, #0000 62%) 34% 0 / 300% 100% no-repeat; -webkit-mask: var(--strip); mask: var(--strip); }
+.band { height: clamp(5rem, 15vw, 13rem); background: var(--spectrum); }
+.m1-body { position: relative; z-index: 2; min-height: min(56.25vw, 100svh); padding: clamp(3.5rem, 8vw, 7.5rem) var(--edge); display: grid; align-content: center; gap: 2rem; }
+.m1-copy { display: grid; gap: 1.5rem; max-width: min(27rem, 40vw); }
+.status { font-weight: 300; font-size: 1.25rem; }
+.lead { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.4; font-weight: 300; }
+
+/* Divider: black fades into the sky, with one rainbow wave across it. */
+.wave { position: relative; height: clamp(17rem, 34vw, 29rem); overflow: clip; background: linear-gradient(#000 42%, var(--sky) 94%); view-timeline: --wave; }
+/* The rainbow stays put and the wave-shaped mask stretches over it, so every color stays in view. */
+.wave div { position: absolute; inset: -1.5rem 0 auto; height: clamp(9rem, 18vw, 15rem); }
+.wave .glow { filter: blur(7px); }
+.wave i { display: block; height: 100%; background: var(--spectrum); --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='black' stroke-width='3' vector-effect='non-scaling-stroke' d='M0 50Q10 -10 20 50T40 50T60 50T80 50T100 50T120 50T140 50T160 50T180 50T200 50T220 50T240 50T260 50T280 50T300 50T320 50T340 50T360 50T380 50T400 50T420 50T440 50T460 50T480 50T500 50T520 50T540 50T560 50T580 50T600 50T620 50T640 50T660 50T680 50T700 50T720 50T740 50T760 50T780 50T800 50T820 50T840 50T860 50T880 50T900 50T920 50T940 50T960 50T980 50T1000 50T1020 50T1040 50T1060 50T1080 50T1100 50T1120 50T1140 50T1160 50T1180 50T1200 50'/%3E%3C/svg%3E") center / 100% 100% no-repeat; -webkit-mask: var(--line); mask: var(--line); }
+
+/* Aerospace */
+.aero { background: var(--sky); color: #000; position: relative; margin-top: -1px; }
+.aero > img { display: block; width: 100%; height: auto; }
+.aero-body { position: absolute; z-index: 1; left: 44%; right: var(--edge); top: 8.5%; display: grid; gap: clamp(1rem, 2.2vw, 2.25rem); }
+.aero h1, .aero h2 { font-size: clamp(2.25rem, 4.6vw, 5rem); }
+.aero-body > p { max-width: 46ch; }
+.aero.first .top { position: absolute; inset: 0 0 auto; }
+.aero.first .aero-body { top: 14%; }
+.craft { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; max-width: 54rem; }
+.craft p { margin-top: .35rem; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: 3rem var(--edge); }
+footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-size: 1rem; }
+footer a:not(.brand) { display: inline-block; padding-block: .4rem; }
+
+/* Scroll animations. Browsers without scroll timelines show the finished page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The star flares as the hero leaves... */
+    .arm { animation: flare linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    /* ...its thin line of light opens into the full spectrum... */
+    .band { background: #000; }
+    .band::before { content: ""; display: block; height: 100%; background: var(--spectrum); animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    /* ...which sweeps across the title and leaves it white... */
+    #m1-title { padding-bottom: .15em; color: transparent; background: linear-gradient(90deg, #fff 0 36%, var(--violet) 40%, var(--blue) 44%, var(--cyan) 48%, var(--green) 52%, var(--yellow) 56%, var(--orange) 60%, var(--red) 64%, #0000 67%) 0 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: sweep linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
+    .board::after { animation: glint linear both; animation-timeline: view(); }
+    /* ...the wave stretches... */
+    .wave i { animation: stretch linear both; animation-timeline: --wave; animation-range: cover 10% cover 85%; }
+    /* ...and Alcyone rises onto the pad. */
+    .aero { overflow: clip; }
+    .aero > img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+  }
+}
+@keyframes flare { to { scale: 1 5; } }
+@keyframes open { from { transform: scaleY(.02); } }
+@keyframes sweep { from { background-position: 100% 0; } }
+@keyframes glint { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes stretch { to { -webkit-mask-size: 500% 100%; mask-size: 500% 100%; } }
+@keyframes rise { from { transform: translateY(45%); } }
+
+@media (max-width: 1100px) {
+  .aero-body { position: static; padding: clamp(3.5rem, 8vw, 6rem) var(--edge) 2rem; }
+  .aero > img { height: 30rem; object-fit: cover; object-position: 12% 100%; }
+}
+@media (max-width: 760px) {
+  .intro, .craft { grid-template-columns: 1fr; }
+  .star { --down: 16vh; left: 78%; top: 29%; }
+  .m1-copy { max-width: none; }
+  .m1-body { min-height: 0; padding-bottom: 1.5rem; }
+  .board { position: relative; height: 24rem; background-position: 88% 50%; }
+  .board::before { background: linear-gradient(#000, #0000 30%, #0000 45%, #000); }
+  .board::after { background-position: 88% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arm i { animation: none; }
+}
+
+/* Subpages */
+.more { display: inline-block; justify-self: start; padding-block: .4rem; }
+.top [aria-current] { text-decoration: underline; }
+.m1.first h1 { font-size: clamp(2.5rem, 7.4vw, 7rem); line-height: 1.05; letter-spacing: -.045em; }
+.m1.first .band { height: .75rem; }
+.wave.night { height: clamp(10rem, 22vw, 18rem); background: #000; }
+.wave.night div { top: 1rem; }
+.text { padding: clamp(3.5rem, 8vw, 7.5rem) var(--edge); display: grid; gap: clamp(2rem, 4vw, 4rem); }
+.text h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
+.text p { max-width: 56ch; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; }
+.pair > div { display: grid; gap: 1rem; align-content: start; }
+.sky { background: var(--sky); color: #000; }
+.specs { display: grid; grid-template-columns: fit-content(55%) minmax(0, 1fr); gap: .4rem 1.5rem; font-variant-numeric: tabular-nums; }
+.specs dt { font-weight: 300; }
+@media (max-width: 760px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+/* These sit at the top of their page, so they start finished. */
+.m1.first .band::before, .aero.first > img { animation: none; }
+@media (max-width: 1100px) { .aero.first .top { position: static; } }
+
+/* News */
+.date { font: .9375rem/1.55 ui-monospace, Menlo, Consolas, monospace; color: #999; }
+.news ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #fff3; }
+.news li { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 1.5rem; border-top: 1px solid #fff3; padding-block: 1.25rem; }
+.news li .date { flex-shrink: 0; }
+.news li a { font: 400 1.5rem/1.3 var(--serif); text-decoration: none; }
+.news li a:hover { text-decoration: underline; }
+article.news h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.02em; margin-top: 1rem; }
+.scroll { overflow-x: auto; }
+.news table { border-collapse: collapse; max-width: 56rem; text-align: left; font-size: 1rem; }
+.news th, .news td { border-top: 1px solid #fff3; padding: .6rem 1.25rem .6rem 0; vertical-align: top; text-align: left; font-weight: 300; }
+.news td { font-weight: 400; }
+.text.news { max-width: calc(44rem + 2 * var(--edge)); margin-inline: auto; }
+.news figure { margin: 0; display: grid; gap: .75rem; }
+.news figure > svg { width: 100%; max-height: 16rem; justify-self: center; }
+.news figcaption { font-size: .9375rem; color: #999; }
+.chart h3 { font-size: 1.125rem; margin-top: .75rem; }
+.bar { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 4.75rem; gap: .75rem; align-items: center; font-size: .9375rem; }
+.bar i { border-left: 1px solid #fff6; }
+.bar b { display: block; height: 1.25rem; border-radius: 0 4px 4px 0; }
