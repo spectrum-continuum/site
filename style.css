@@ -119,6 +119,13 @@ footer a:not(.brand) { display: inline-block; padding-block: .4rem; }
   .arm i { animation: none; }
 }
 
+/* The one filled button: trying the model. */
+.button { display: inline-block; justify-self: start; padding: .7rem 1.4rem; border-radius: 999px; background: #fff; color: #000; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.button:focus-visible { outline-color: #fff; }
+.needs { font-size: .875rem; color: #999; margin-top: -.75rem; }
+.text.news .needs { margin-top: calc(clamp(2rem, 4vw, 4rem) * -.6); }
+
 /* Subpages */
 .more { display: inline-block; justify-self: start; padding-block: .4rem; }
 .top [aria-current] { text-decoration: underline; }
