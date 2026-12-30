@@ -162,6 +162,9 @@ article.news h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.02em
 .news td { font-weight: 400; }
 .text.news { max-width: calc(52rem + 2 * var(--edge)); margin-inline: auto; }
 article.news ul { padding-left: 1.25rem; display: grid; gap: .5rem; max-width: 56ch; }
+.back { display: inline-flex; justify-self: start; align-items: center; gap: .5rem; padding-block: .4rem; margin-bottom: calc(clamp(2rem, 4vw, 4rem) * -.5); font-size: 1rem; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.back svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .news figure { margin: 0; display: grid; gap: .75rem; }
 .news figure > svg { width: 100%; max-height: 16rem; justify-self: center; }
 .news figcaption { font-size: .9375rem; color: #999; }

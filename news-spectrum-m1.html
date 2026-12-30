@@ -19,6 +19,7 @@
     <nav aria-label="Main"><a href="spectrum.html">Spectrum</a><a href="aerospace.html">Aerospace</a><a href="news.html" aria-current="true">News</a></nav>
   </div>
   <article class="text news" aria-labelledby="title">
+    <a class="back" href="news.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>All news</a>
     <h1 id="title">Spectrum M1 is here</h1>
     <p class="date"><time datetime="2026-12-29">December 29, 2026</time></p>
     <p>Spectrum M1 is our new small local AI model, for simple homework, short Python and everyday chat. It is small and makes mistakes, so check anything that matters.</p>
@@ -69,10 +70,22 @@
       <figcaption>Small tests of our own, graded by hand, not a general benchmark. They flatter M1: the kinds of question it practised were chosen by someone who had seen the tests. The held-back questions were never trained on. P0.1 had never seen some symbols, such as $ and ( ), so those were left out of its questions.</figcaption>
     </figure>
 
+    <h2>How efficiently M0.9 and M1 use tokens</h2>
+    <p>We gave both models the same 40 short questions with answers we could check. Tokens per right answer counts every token a model spent, including on wrong answers, divided by the number it got right. Lower is better.</p>
+    <table>
+      <thead><tr><th scope="col">40 short questions</th><th scope="col">M0.9</th><th scope="col">M1</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Right answers</th><td>31</td><td>36</td></tr>
+        <tr><th scope="row">Average tokens per reply</th><td>8.5</td><td>8.4</td></tr>
+        <tr><th scope="row">Tokens per right answer</th><td>11.0</td><td>9.3</td></tr>
+      </tbody>
+    </table>
+    <p>The two spend about the same on each reply. M1 used about 15% fewer tokens per right answer because fewer of them went on wrong answers. On the 30 questions both got right, M0.9 was slightly shorter: 7.9 tokens to M1’s 8.3.</p>
+    <p>This is a small set of our own, graded by hand, using single factual questions on the full models on a Mac. On open requests such as how-tos, poems and code, M1 writes much longer replies, 98.7 tokens on average to M0.9’s 14.0. That is more detail, not more efficiency.</p>
+
     <h2>What it gets wrong</h2>
     <p>M1 makes things up and agrees with some false claims. In testing it named Buzz Aldrin as the first person on Mars (nobody has been there), agreed that the Sun goes around the Earth, and gave 10 as the average of 4, 8 and 12. The answer is 8.</p>
     <p>It can use earlier messages in a chat, but not reliably: it forgot a favourite colour two messages after being told. Some answers repeat one sentence over and over. It has no internet or live information.</p>
-    <p><a class="more" href="news.html">All news</a></p>
   </article>
 </main>
 
